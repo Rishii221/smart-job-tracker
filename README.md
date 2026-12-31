@@ -1,6 +1,6 @@
 # SmartJob Application Tracker
 
-A responsive React dashboard for organizing a job search. SmartJob tracks applications through the Applied, Interview, Offer, and Rejected stages, with a quick view of application activity and status distribution.
+A responsive React-based job application tracker with CRUD operations, LocalStorage persistence, search, filtering, and automated tests. Its dashboard organizes applications through the Applied, Interview, Offer, and Rejected stages and summarizes activity and status distribution.
 
 ## Features
 
