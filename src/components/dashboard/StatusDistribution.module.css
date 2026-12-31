@@ -1,20 +1,143 @@
-.card { min-width: 0; padding: 19px 20px 17px; border: 1px solid #e9ecf1; border-radius: 9px; background: #fff; box-shadow: 0 2px 5px rgb(26 39 68 / 2%); }
-.headingRow { display: flex; align-items: flex-start; justify-content: space-between; }
-.headingRow h2, .headingRow p { margin: 0; }
-.headingRow h2 { color: #303947; font-size: 13px; font-weight: 650; }
-.headingRow p { margin-top: 5px; color: #959daa; font-size: 10px; }
-.moreButton { width: 28px; height: 24px; padding: 0; border: 0; border-radius: 5px; color: #8a93a0; background: transparent; font-size: 21px; line-height: 1; cursor: pointer; }
-.moreButton:hover { color: #4f63d5; background: #f3f4fb; }
-.content { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 3vw, 42px); padding: 22px 5px 6px; }
-.chart { display: grid; flex: 0 0 142px; place-items: center; width: 142px; height: 142px; border-radius: 50%; background: var(--segments); }
-.chartCenter { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 98px; height: 98px; border-radius: 50%; background: #fff; }
-.chartCenter strong { color: #273142; font-size: 25px; font-weight: 650; letter-spacing: -1px; }
-.chartCenter span { margin-top: 2px; color: #9aa2ae; font-size: 9px; }
-.legend { display: grid; flex: 1; gap: 12px; min-width: 128px; margin: 0; padding: 0; list-style: none; }
-.legend li, .legendLabel, .legendValue { display: flex; align-items: center; }
-.legend li { justify-content: space-between; gap: 12px; color: #667181; font-size: 10px; }
-.legendLabel { gap: 7px; white-space: nowrap; }
-.legendLabel i { width: 7px; height: 7px; border-radius: 50%; }
-.legendValue { gap: 8px; color: #4b5564; font-weight: 600; }
-.legendValue small { min-width: 27px; color: #a0a7b2; font-size: 9px; font-weight: 400; text-align: right; }
-@media (max-width: 430px) { .content { gap: 16px; } .chart { flex-basis: 120px; width: 120px; height: 120px; } .chartCenter { width: 82px; height: 82px; } .chartCenter strong { font-size: 22px; } .legend { gap: 10px; min-width: 115px; } }
+.card {
+  min-width: 0;
+  padding: 19px 20px 17px;
+  border: 1px solid #e9ecf1;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(26 39 68 / 2%);
+}
+.headingRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.headingRow h2,
+.headingRow p {
+  margin: 0;
+}
+.headingRow h2 {
+  color: #303947;
+  font-size: 13px;
+  font-weight: 650;
+}
+.headingRow p {
+  margin-top: 5px;
+  color: #959daa;
+  font-size: 10px;
+}
+.moreButton {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  color: #8a93a0;
+  background: transparent;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+.moreButton:hover {
+  color: #4f63d5;
+  background: #f3f4fb;
+}
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 42px);
+  padding: 22px 5px 6px;
+}
+.chart {
+  display: grid;
+  flex: 0 0 142px;
+  place-items: center;
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  background: var(--segments);
+}
+.chartCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  background: #fff;
+}
+.chartCenter strong {
+  color: #273142;
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -1px;
+}
+.chartCenter span {
+  margin-top: 2px;
+  color: #9aa2ae;
+  font-size: 9px;
+}
+.legend {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  min-width: 128px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legend li,
+.legendLabel,
+.legendValue {
+  display: flex;
+  align-items: center;
+}
+.legend li {
+  justify-content: space-between;
+  gap: 12px;
+  color: #667181;
+  font-size: 10px;
+}
+.legendLabel {
+  gap: 7px;
+  white-space: nowrap;
+}
+.legendLabel i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.legendValue {
+  gap: 8px;
+  color: #4b5564;
+  font-weight: 600;
+}
+.legendValue small {
+  min-width: 27px;
+  color: #a0a7b2;
+  font-size: 9px;
+  font-weight: 400;
+  text-align: right;
+}
+@media (max-width: 430px) {
+  .content {
+    gap: 16px;
+  }
+  .chart {
+    flex-basis: 120px;
+    width: 120px;
+    height: 120px;
+  }
+  .chartCenter {
+    width: 82px;
+    height: 82px;
+  }
+  .chartCenter strong {
+    font-size: 22px;
+  }
+  .legend {
+    gap: 10px;
+    min-width: 115px;
+  }
+}
