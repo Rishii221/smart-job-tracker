@@ -1,4 +1,4 @@
-import styles from './StatusDistribution.module.css';
+import styles from "./StatusDistribution.module.css";
 
 export default function StatusDistribution({ items }) {
   const total = items.reduce((sum, item) => sum + item.count, 0);
@@ -16,22 +16,41 @@ export default function StatusDistribution({ items }) {
           <h2 id="distribution-heading">Application status</h2>
           <p>How your applications are progressing</p>
         </div>
-        <button className={styles.moreButton} type="button" aria-label="More application status options">···</button>
+        <button
+          className={styles.moreButton}
+          type="button"
+          aria-label="More application status options"
+        >
+          ···
+        </button>
       </div>
       <div className={styles.content}>
         <div
           className={styles.chart}
-          style={{ '--segments': total ? `conic-gradient(${segments.join(', ')})` : 'conic-gradient(#e8ebf1 0% 100%)' }}
+          style={{
+            "--segments": total
+              ? `conic-gradient(${segments.join(", ")})`
+              : "conic-gradient(#e8ebf1 0% 100%)",
+          }}
           role="img"
           aria-label={`Status distribution across ${total} applications`}
         >
-          <div className={styles.chartCenter}><strong>{total}</strong><span>applications</span></div>
+          <div className={styles.chartCenter}>
+            <strong>{total}</strong>
+            <span>applications</span>
+          </div>
         </div>
         <ul className={styles.legend}>
           {items.map((item) => (
             <li key={item.label}>
-              <span className={styles.legendLabel}><i style={{ backgroundColor: item.color }} />{item.label}</span>
-              <span className={styles.legendValue}>{item.count}<small>{Math.round((item.count / total) * 100)}%</small></span>
+              <span className={styles.legendLabel}>
+                <i style={{ backgroundColor: item.color }} />
+                {item.label}
+              </span>
+              <span className={styles.legendValue}>
+                {item.count}
+                <small>{Math.round((item.count / total) * 100)}%</small>
+              </span>
             </li>
           ))}
         </ul>

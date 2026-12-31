@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 function resolveValue(value) {
-  return typeof value === 'function' ? value() : value;
+  return typeof value === "function" ? value() : value;
 }
 
 function serialize(value) {
@@ -17,17 +17,22 @@ function serialize(value) {
  * Invalid stored values use `invalidValue` when provided and are left intact
  * until the caller changes state, so startup never destroys an existing key.
  */
-export default function useLocalStorage(key, initialValue, { validate = () => true, invalidValue } = {}) {
+export default function useLocalStorage(
+  key,
+  initialValue,
+  { validate = () => true, invalidValue } = {},
+) {
   const lastPersistedValue = useRef(undefined);
   const writesBlocked = useRef(false);
-  const storageStatusRef = useRef('ready');
+  const storageStatusRef = useRef("ready");
   const [value, setValue] = useState(() => {
     const fallback = resolveValue(initialValue);
-    const invalidFallback = invalidValue === undefined ? fallback : resolveValue(invalidValue);
+    const invalidFallback =
+      invalidValue === undefined ? fallback : resolveValue(invalidValue);
 
-    if (typeof window === 'undefined') {
+    if (typeof window === "undefined") {
       writesBlocked.current = true;
-      storageStatusRef.current = 'unavailable';
+      storageStatusRef.current = "unavailable";
       lastPersistedValue.current = serialize(invalidFallback);
       return invalidFallback;
     }
@@ -47,29 +52,36 @@ export default function useLocalStorage(key, initialValue, { validate = () => tr
       }
 
       writesBlocked.current = true;
-      storageStatusRef.current = 'invalid-data';
+      storageStatusRef.current = "invalid-data";
     } catch {
       // Storage may be unavailable in private browsing or restricted contexts.
       writesBlocked.current = true;
-      storageStatusRef.current = 'unavailable';
+      storageStatusRef.current = "unavailable";
     }
 
     lastPersistedValue.current = serialize(invalidFallback);
     return invalidFallback;
   });
-  const [storageStatus, setStorageStatus] = useState(() => storageStatusRef.current);
+  const [storageStatus, setStorageStatus] = useState(
+    () => storageStatusRef.current,
+  );
 
   useEffect(() => {
     const serializedValue = serialize(value);
-    if (writesBlocked.current || serializedValue === undefined || serializedValue === lastPersistedValue.current) return;
+    if (
+      writesBlocked.current ||
+      serializedValue === undefined ||
+      serializedValue === lastPersistedValue.current
+    )
+      return;
 
     try {
       window.localStorage.setItem(key, serializedValue);
       lastPersistedValue.current = serializedValue;
     } catch {
       // Keep the in-memory state usable when storage is full or disabled.
-      storageStatusRef.current = 'unavailable';
-      setStorageStatus('unavailable');
+      storageStatusRef.current = "unavailable";
+      setStorageStatus("unavailable");
     }
   }, [key, value]);
 
