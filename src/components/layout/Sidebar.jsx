@@ -30,12 +30,23 @@ export default function Sidebar() {
             className={`${styles.navItem} ${active ? styles.active : ""}`}
             href={href}
             aria-current={active ? "page" : undefined}
+            aria-label={label}
+            title={label}
             key={label}
           >
             <Icon name={icon} size={18} />
             <span>{label}</span>
           </a>
         ))}
+        <a
+          className={`${styles.navItem} ${styles.mobileSettings}`}
+          href="#settings"
+          aria-label="Settings"
+          title="Settings"
+        >
+          <Icon name="settings" size={18} />
+          <span>Settings</span>
+        </a>
       </nav>
       <div className={styles.sidebarBottom}>
         <a className={styles.navItem} href="#settings">

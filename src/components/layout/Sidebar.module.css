@@ -67,6 +67,9 @@
     color 0.15s ease,
     background 0.15s ease;
 }
+.mobileSettings {
+  display: none;
+}
 .navItem:hover {
   color: #4d61d4;
   background: #f5f6ff;
@@ -165,5 +168,24 @@
   }
   .active::before {
     display: none;
+  }
+}
+@media (max-width: 480px) {
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+  }
+  .navItem {
+    justify-content: center;
+    min-width: 0;
+    padding: 8px 2px;
+  }
+  .navItem span {
+    display: none;
+  }
+  .mobileSettings {
+    display: flex;
   }
 }

@@ -81,7 +81,7 @@ export default function RecentApplications({
             <tbody>
               {applications.map((application) => (
                 <tr key={application.id}>
-                  <td>
+                  <td data-label="Company">
                     <div className={styles.companyCell}>
                       <span
                         className={`${styles.companyLogo} ${styles[application.tone || "indigo"]}`}
@@ -94,11 +94,13 @@ export default function RecentApplications({
                       </span>
                     </div>
                   </td>
-                  <td className={styles.titleCell}>{application.title}</td>
-                  <td className={styles.dateCell}>
+                  <td className={styles.titleCell} data-label="Job title">
+                    {application.title}
+                  </td>
+                  <td className={styles.dateCell} data-label="Date applied">
                     {formatApplicationDate(application.applied)}
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <span
                       className={`${styles.status} ${styles[statusClasses[application.status]]}`}
                     >
@@ -106,7 +108,7 @@ export default function RecentApplications({
                       {application.status}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Actions">
                     <div className={styles.rowActions}>
                       <button
                         type="button"

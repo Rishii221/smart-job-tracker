@@ -141,3 +141,22 @@
     min-width: 115px;
   }
 }
+@media (max-width: 360px) {
+  .content {
+    gap: 12px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .chart {
+    flex-basis: 105px;
+    width: 105px;
+    height: 105px;
+  }
+  .chartCenter {
+    width: 72px;
+    height: 72px;
+  }
+  .legend {
+    min-width: 0;
+  }
+}
