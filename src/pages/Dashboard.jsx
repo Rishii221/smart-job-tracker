@@ -58,7 +58,7 @@ function DashboardHeader({ search, onSearchChange, onAdd }) {
       </div>
       <div className={styles.headerActions}>
         <label className={styles.search}>
-          <Icon name="search" size={16} />
+          <Icon name="search" size={17} />
           <input
             type="search"
             value={search}

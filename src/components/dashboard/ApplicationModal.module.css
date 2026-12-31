@@ -73,7 +73,7 @@
   align-content: start;
   gap: 6px;
   color: #596474;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
 }
 .wide {
@@ -105,6 +105,7 @@
 .field input::placeholder,
 .field textarea::placeholder {
   color: #b1b7c0;
+  font-size: 11px;
 }
 .field input:focus,
 .field select:focus,
@@ -128,7 +129,7 @@
 }
 .requiredHint {
   color: #a0a7b1;
-  font-size: 9px;
+  font-size: 12px;
 }
 .formActions {
   display: flex;
@@ -140,7 +141,7 @@
   padding: 0 13px;
   border-radius: 6px;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }

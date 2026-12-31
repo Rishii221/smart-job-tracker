@@ -19,18 +19,18 @@
 }
 .headingRow h2 {
   color: #303947;
-  font-size: 13px;
+  font-size: 22px;
   font-weight: 650;
 }
 .headingRow p {
   margin-top: 5px;
   color: #959daa;
-  font-size: 10px;
+  font-size: 14px;
 }
 .addButton {
-  display: inline-flex;
+  /* display: inline-flex; */
   align-items: center;
-  gap: 6px;
+  /* gap: 6px; */
   min-height: 32px;
   padding: 0 11px;
   border: 1px solid #5368df;
@@ -39,7 +39,7 @@
   background: #5368df;
   box-shadow: 0 2px 4px rgb(83 104 223 / 15%);
   font: inherit;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -50,7 +50,7 @@
 }
 .addButton > span {
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
 }
 .toolbar {
@@ -64,7 +64,8 @@
   align-items: center;
   gap: 7px;
   width: min(100%, 265px);
-  height: 32px;
+  /* height: 32px; */
+  height: 36px;
   padding: 0 9px;
   border: 1px solid #e6e9ef;
   border-radius: 6px;
@@ -84,7 +85,7 @@
   color: #485262;
   background: transparent;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
 }
 .tableSearch input::placeholder {
   color: #a1a8b3;
@@ -94,23 +95,23 @@
   align-items: center;
   gap: 6px;
   color: #929aa6;
-  font-size: 9px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .filter select {
-  height: 32px;
-  padding: 0 8px;
+  height: 36px;
+  padding: 0 9px;
   border: 1px solid #e6e9ef;
   border-radius: 6px;
   color: #687383;
   background: #fff;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
 }
 .resultCount {
   margin-left: auto;
   color: #a0a7b2;
-  font-size: 9px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .tableWrap {
@@ -128,7 +129,7 @@
   border-bottom: 1px solid #f0f1f4;
   color: #9aa2ae;
   background: #fbfbfc;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
 }
 .table th:first-child,
@@ -144,7 +145,7 @@
   padding: 10px 16px;
   border-bottom: 1px solid #f1f2f5;
   color: #687382;
-  font-size: 10px;
+  font-size: 12px;
 }
 .table tbody tr:last-child td {
   border-bottom: 0;
@@ -203,7 +204,7 @@
   gap: 6px;
   padding: 5px 8px;
   border-radius: 20px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
 }
 .status i {

@@ -36,7 +36,7 @@ export default function RecentApplications({
       </div>
       <div className={styles.toolbar}>
         <label className={styles.tableSearch}>
-          <Icon name="search" size={15} />
+          <Icon name="search" size={17} />
           <input
             type="search"
             value={search}
@@ -46,7 +46,7 @@ export default function RecentApplications({
           />
         </label>
         <label className={styles.filter}>
-          <span>Status</span>
+          {/* <span>Status</span> */}
           <select
             value={statusFilter}
             onChange={(event) => onStatusChange(event.target.value)}
@@ -113,14 +113,14 @@ export default function RecentApplications({
                         onClick={() => onEdit(application)}
                         aria-label={`Edit ${application.company}, ${application.title}`}
                       >
-                        <Icon name="edit" size={15} />
+                        <Icon name="edit" size={17} />
                       </button>
                       <button
                         type="button"
                         onClick={() => onDelete(application)}
                         aria-label={`Delete ${application.company}, ${application.title}`}
                       >
-                        <Icon name="trash" size={15} />
+                        <Icon name="trash" size={17} />
                       </button>
                     </div>
                   </td>

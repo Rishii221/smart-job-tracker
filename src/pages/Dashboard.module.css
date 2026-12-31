@@ -35,14 +35,15 @@
 .header h1 {
   margin: 0;
   color: #222b39;
-  font-size: 21px;
+  /* font-size: 21px; */
+  font-size: 32px;
   font-weight: 650;
   letter-spacing: -0.55px;
 }
 .subtitle {
   margin: 5px 0 0;
   color: #8992a0;
-  font-size: 11px;
+  font-size: 14px;
 }
 .headerActions {
   display: flex;
@@ -50,9 +51,9 @@
   gap: 12px;
 }
 .headerAdd {
-  display: inline-flex;
+  /* display: inline-flex; */
   align-items: center;
-  gap: 6px;
+  /* gap: 6px; */
   min-height: 34px;
   padding: 0 11px;
   border: 1px solid #5368df;
@@ -60,7 +61,7 @@
   color: #fff;
   background: #5368df;
   font: inherit;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -79,7 +80,7 @@
   align-items: center;
   gap: 8px;
   width: 220px;
-  height: 34px;
+  height: 36px;
   padding: 0 9px;
   border: 1px solid #e8ebf0;
   border-radius: 6px;
@@ -99,7 +100,7 @@
   color: #485262;
   background: transparent;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
 }
 .search input::placeholder {
   color: #a1a8b3;
@@ -111,16 +112,16 @@
   color: #a0a7b1;
   background: #fff;
   font-family: inherit;
-  font-size: 8px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .notification {
   position: relative;
   display: grid;
   place-items: center;
-  flex: 0 0 33px;
-  width: 33px;
-  height: 33px;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid #e9ecf1;
   border-radius: 7px;
@@ -167,16 +168,16 @@
 .profileText {
   display: grid;
   gap: 3px;
-  min-width: 75px;
+  min-width: 65px;
 }
 .profileText strong {
   color: #404a58;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 .profileText small {
   color: #9ba3af;
-  font-size: 9px;
+  font-size: 10px;
 }
 .content {
   display: grid;
@@ -201,24 +202,24 @@
 }
 .sectionTitle h2 {
   color: #303947;
-  font-size: 13px;
+  font-size: 22px;
   font-weight: 650;
 }
 .sectionTitle p {
   margin-top: 4px;
   color: #98a0ac;
-  font-size: 10px;
+  font-size: 14px;
 }
 .period {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 9px;
+  padding: 10px 9px;
   border: 1px solid #e8ebf0;
   border-radius: 6px;
   color: #778190;
   background: #fff;
-  font-size: 9px;
+  font-size: 12px;
 }
 .statsGrid {
   display: grid;
@@ -254,15 +255,15 @@
 .tipEyebrow {
   margin: 14px 0 7px;
   color: #7886ca;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 .tipCard h2 {
-  max-width: 210px;
+  max-width: 245px;
   margin: 0;
   color: #344064;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -270,7 +271,7 @@
   max-width: 245px;
   margin: 7px 0 12px;
   color: #7e88a1;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 .tipCard a {
@@ -279,7 +280,7 @@
   gap: 6px;
   margin-top: auto;
   color: #5669d4;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
 }
