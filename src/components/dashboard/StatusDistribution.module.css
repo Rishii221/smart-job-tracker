@@ -1,9 +1,9 @@
 .card {
   min-width: 0;
   padding: 19px 20px 17px;
-  border: 1px solid #e9ecf1;
+  border: 1px solid var(--border, #e9ecf1);
   border-radius: 9px;
-  background: #fff;
+  background: var(--surface, #fff);
   box-shadow: 0 2px 5px rgb(26 39 68 / 2%);
 }
 .headingRow {
@@ -16,30 +16,28 @@
   margin: 0;
 }
 .headingRow h2 {
-  color: #303947;
+  color: var(--text, #303947);
   font-size: 16px;
   font-weight: 650;
 }
 .headingRow p {
   margin-top: 5px;
-  color: #959daa;
+  color: var(--muted, #959daa);
   font-size: 12px;
 }
 .moreButton {
-  width: 28px;
-  height: 24px;
-  padding: 0;
-  border: 0;
+  padding: 4px 6px;
   border-radius: 5px;
-  color: #8a93a0;
+  color: var(--muted, #8a93a0);
   background: transparent;
-  font-size: 21px;
-  line-height: 1;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 .moreButton:hover {
-  color: #4f63d5;
-  background: #f3f4fb;
+  color: var(--accent-text, #4f63d5);
+  background: var(--accent-soft, #f3f4fb);
 }
 .content {
   display: flex;
@@ -65,17 +63,17 @@
   width: 98px;
   height: 98px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface, #fff);
 }
 .chartCenter strong {
-  color: #273142;
+  color: var(--text, #273142);
   font-size: 25px;
   font-weight: 650;
   letter-spacing: -1px;
 }
 .chartCenter span {
   margin-top: 2px;
-  color: #9aa2ae;
+  color: var(--muted, #9aa2ae);
   font-size: 12px;
 }
 .legend {
@@ -96,7 +94,7 @@
 .legend li {
   justify-content: space-between;
   gap: 12px;
-  color: #667181;
+  color: var(--muted, #667181);
   font-size: 12px;
 }
 .legendLabel {
@@ -110,12 +108,12 @@
 }
 .legendValue {
   gap: 8px;
-  color: #4b5564;
+  color: var(--text, #4b5564);
   font-weight: 600;
 }
 .legendValue small {
   min-width: 27px;
-  color: #a0a7b2;
+  color: var(--muted, #a0a7b2);
   font-size: 12px;
   font-weight: 400;
   text-align: right;

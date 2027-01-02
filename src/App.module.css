@@ -1,4 +1,30 @@
 .app {
   min-height: 100vh;
-  background: #f7f8fa;
+  background: var(--surface-alt, #f7f8fa);
+}
+.workspace {
+  display: flex;
+  min-height: 100vh;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+}
+.storageWarning {
+  margin: 16px clamp(24px, 3.8vw, 54px) 0;
+  padding: 11px 13px;
+  border: 1px solid #f0d9a8;
+  border-radius: 7px;
+  color: var(--orange-text, #795a20);
+  background: var(--orange-soft, #fff9eb);
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 1000px) {
+  .workspace {
+    flex-direction: column;
+  }
+  .storageWarning {
+    margin: 12px 14px 0;
+  }
 }

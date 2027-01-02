@@ -16,13 +16,13 @@ export default function StatusDistribution({ items }) {
           <h2 id="distribution-heading">Application status</h2>
           <p>How your applications are progressing</p>
         </div>
-        <button
+        <a
           className={styles.moreButton}
-          type="button"
-          aria-label="More application status options"
+          href="#analytics"
+          aria-label="View application analytics"
         >
-          ···
-        </button>
+          View analytics
+        </a>
       </div>
       <div className={styles.content}>
         <div
@@ -49,7 +49,9 @@ export default function StatusDistribution({ items }) {
               </span>
               <span className={styles.legendValue}>
                 {item.count}
-                <small>{Math.round((item.count / total) * 100)}%</small>
+                <small>
+                  {total ? Math.round((item.count / total) * 100) : 0}%
+                </small>
               </span>
             </li>
           ))}

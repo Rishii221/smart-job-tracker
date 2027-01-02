@@ -1,14 +1,25 @@
 import Icon from "../ui/Icon.jsx";
 import styles from "./Sidebar.module.css";
 
-const primaryNavigation = [
-  { label: "Dashboard", icon: "dashboard", href: "#dashboard", active: true },
-  { label: "My Applications", icon: "briefcase", href: "#applications" },
-  { label: "Calendar", icon: "calendar", href: "#calendar" },
-  { label: "Analytics", icon: "chart", href: "#analytics" },
+const navigation = [
+  {
+    label: "Dashboard",
+    icon: "dashboard",
+    href: "#dashboard",
+    page: "dashboard",
+  },
+  {
+    label: "My Applications",
+    icon: "briefcase",
+    href: "#applications",
+    page: "applications",
+  },
+  { label: "Calendar", icon: "calendar", href: "#calendar", page: "calendar" },
+  { label: "Analytics", icon: "chart", href: "#analytics", page: "analytics" },
+  { label: "Settings", icon: "settings", href: "#settings", page: "settings" },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ page }) {
   return (
     <aside className={styles.sidebar} aria-label="Sidebar">
       <a
@@ -25,34 +36,21 @@ export default function Sidebar() {
       </a>
       <div className={styles.sectionLabel}>WORKSPACE</div>
       <nav className={styles.nav} aria-label="Main navigation">
-        {primaryNavigation.map(({ label, icon, href, active }) => (
+        {navigation.map(({ label, icon, href, page: target }) => (
           <a
-            className={`${styles.navItem} ${active ? styles.active : ""}`}
+            key={label}
+            className={`${styles.navItem} ${page === target ? styles.active : ""}`}
             href={href}
-            aria-current={active ? "page" : undefined}
+            aria-current={page === target ? "page" : undefined}
             aria-label={label}
             title={label}
-            key={label}
           >
             <Icon name={icon} size={18} />
             <span>{label}</span>
           </a>
         ))}
-        <a
-          className={`${styles.navItem} ${styles.mobileSettings}`}
-          href="#settings"
-          aria-label="Settings"
-          title="Settings"
-        >
-          <Icon name="settings" size={18} />
-          <span>Settings</span>
-        </a>
       </nav>
       <div className={styles.sidebarBottom}>
-        <a className={styles.navItem} href="#settings">
-          <Icon name="settings" size={18} />
-          <span>Settings</span>
-        </a>
         <div className={styles.planCard}>
           <div className={styles.planIcon}>
             <Icon name="sparkle" size={17} />

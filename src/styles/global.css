@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   font-family:
     Inter,
     ui-sans-serif,
@@ -14,6 +15,29 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #232d3b;
+  --surface-alt: #192230;
+  --text: #e5ebf4;
+  --muted: #a8b5c7;
+  --border: #39475b;
+  --accent-text: #a5b2ff;
+  --accent-soft: #303b63;
+  --blue-text: #91c8ff;
+  --blue-soft: #203d56;
+  --violet-text: #cbb5ff;
+  --violet-soft: #403258;
+  --green-text: #7ed8b1;
+  --green-soft: #1e423a;
+  --orange-text: #ffb199;
+  --orange-soft: #49342f;
+  --red-text: #ffaaa1;
+  --red-soft: #482c32;
+  --danger: #ffaaa1;
+  color: var(--text);
+  background: var(--surface-alt);
 }
 * {
   box-sizing: border-box;

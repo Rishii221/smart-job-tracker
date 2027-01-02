@@ -10,6 +10,9 @@ const statusClasses = {
 };
 
 export default function RecentApplications({
+  title = "My applications",
+  subtitle = "Track every opportunity from application to offer",
+  sectionId = "applications",
   applications,
   search,
   onSearchChange,
@@ -18,17 +21,19 @@ export default function RecentApplications({
   onAdd,
   onEdit,
   onDelete,
+  filters,
+  hasDateFilter = false,
 }) {
   return (
     <section
-      id="applications"
+      id={sectionId}
       className={styles.card}
       aria-labelledby="applications-heading"
     >
       <div className={styles.headingRow}>
         <div>
-          <h2 id="applications-heading">My applications</h2>
-          <p>Track every opportunity from application to offer</p>
+          <h2 id="applications-heading">{title}</h2>
+          <p>{subtitle}</p>
         </div>
         <button className={styles.addButton} type="button" onClick={onAdd}>
           <span aria-hidden="true">+</span> Add application
@@ -64,6 +69,7 @@ export default function RecentApplications({
           {applications.length === 1 ? "application" : "applications"}
         </span>
       </div>
+      {filters}
       {applications.length ? (
         <div className={styles.tableWrap}>
           <table className={styles.table}>
@@ -138,11 +144,13 @@ export default function RecentApplications({
           </div>
           <h3>No applications found</h3>
           <p>
-            {search || statusFilter !== "All"
-              ? "Try adjusting your search or status filter."
+            {search || statusFilter !== "All" || hasDateFilter
+              ? hasDateFilter
+                ? "Try adjusting your search or filters."
+                : "Try adjusting your search or status filter."
               : "Add your first application to start tracking your job search."}
           </p>
-          {!search && statusFilter === "All" && (
+          {!search && statusFilter === "All" && !hasDateFilter && (
             <button type="button" onClick={onAdd}>
               Add an application
             </button>

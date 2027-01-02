@@ -13,9 +13,9 @@
   width: min(100%, 720px);
   max-height: min(90vh, 850px);
   overflow-y: auto;
-  border: 1px solid #e8ebf1;
+  border: 1px solid var(--border, #e8ebf1);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface, #fff);
   box-shadow: 0 24px 70px rgb(17 24 39 / 22%);
 }
 .dialogHeader {
@@ -26,19 +26,19 @@
   align-items: flex-start;
   justify-content: space-between;
   padding: 22px 25px 17px;
-  border-bottom: 1px solid #eff0f3;
-  background: #fff;
+  border-bottom: 1px solid var(--border, #eff0f3);
+  background: var(--surface, #fff);
 }
 .eyebrow {
   margin: 0 0 6px;
-  color: #8b95a3;
+  color: var(--muted, #8b95a3);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 .dialogHeader h2 {
   margin: 0;
-  color: #273142;
+  color: var(--text, #273142);
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.4px;
@@ -51,14 +51,14 @@
   padding: 0;
   border: 0;
   border-radius: 6px;
-  color: #838c99;
+  color: var(--muted, #838c99);
   background: transparent;
   font-size: 23px;
   cursor: pointer;
 }
 .closeButton:hover {
-  color: #424d5c;
-  background: #f3f4f7;
+  color: var(--text, #424d5c);
+  background: var(--surface-alt, #f3f4f7);
 }
 .form {
   padding: 18px 25px 20px;
@@ -72,7 +72,7 @@
   display: grid;
   align-content: start;
   gap: 6px;
-  color: #596474;
+  color: var(--text, #596474);
   font-size: 13px;
   font-weight: 600;
 }
@@ -80,7 +80,7 @@
   grid-column: 1 / -1;
 }
 .required {
-  color: #d56f62;
+  color: var(--red-text, #d56f62);
 }
 .field input,
 .field select,
@@ -88,11 +88,11 @@
   width: 100%;
   min-height: 36px;
   padding: 8px 10px;
-  border: 1px solid #e3e7ed;
+  border: 1px solid var(--border, #e3e7ed);
   border-radius: 6px;
   outline: none;
-  color: #394454;
-  background: #fff;
+  color: var(--text, #394454);
+  background: var(--surface, #fff);
   font: inherit;
   font-size: 11px;
   font-weight: 400;
@@ -104,7 +104,7 @@
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #b1b7c0;
+  color: var(--muted, #b1b7c0);
   font-size: 11px;
 }
 .field input:focus,
@@ -115,7 +115,7 @@
 }
 .error {
   margin: 12px 0 0;
-  color: #bd5148;
+  color: var(--red-text, #bd5148);
   font-size: 11px;
 }
 .formFooter {
@@ -125,10 +125,10 @@
   gap: 14px;
   margin-top: 20px;
   padding-top: 15px;
-  border-top: 1px solid #eff0f3;
+  border-top: 1px solid var(--border, #eff0f3);
 }
 .requiredHint {
-  color: #a0a7b1;
+  color: var(--muted, #a0a7b1);
   font-size: 12px;
 }
 .formActions {
@@ -146,12 +146,12 @@
   cursor: pointer;
 }
 .cancelButton {
-  border: 1px solid #e3e7ed;
-  color: #687383;
-  background: #fff;
+  border: 1px solid var(--border, #e3e7ed);
+  color: var(--muted, #687383);
+  background: var(--surface, #fff);
 }
 .cancelButton:hover {
-  background: #f8f9fb;
+  background: var(--surface-alt, #f8f9fb);
 }
 .saveButton {
   border: 1px solid #5368df;

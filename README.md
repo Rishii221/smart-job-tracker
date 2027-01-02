@@ -1,53 +1,94 @@
 # SmartJob Application Tracker
 
-A responsive React-based job application tracker with CRUD operations, LocalStorage persistence, search, filtering, and automated tests. Its dashboard organizes applications through the Applied, Interview, Offer, and Rejected stages and summarizes activity and status distribution.
+A responsive, browser-based workspace for tracking job applications, interviews, and outcomes.
+
+[Live site](https://smart-job-tracker-silk.vercel.app/) · [GitHub repository](https://github.com/Rishii221/smart-job-tracker)
+
+## Overview
+
+Job seekers often manage application details across spreadsheets, notes, and email. SmartJob brings records, dates, and progress summaries into one local workspace.
 
 ## Features
 
-- Responsive SaaS dashboard with sidebar navigation, activity cards, status chart, and application table.
-- Add, edit, and delete applications with accessible dialogs and required-field validation.
-- Search by company or job title and filter by application status.
-- Automatically save applications in browser LocalStorage under the versioned `smartjob.applications.v1` key.
-- Seed sample applications only when no saved list exists. Corrupted saved data falls back to an empty list and remains untouched until the user makes a change.
-- Vitest and React Testing Library coverage for CRUD, validation, search, filters, empty states, accessibility, and persistence.
+- **Dashboard** — application counts, status distribution, searchable application list, and quick access to analytics and calendar.
+- **My Applications** — add, edit, and delete records; search by company or title, filter by status and date, and sort by company, date, or status.
+- **Calendar** — navigate months, filter events, inspect application and interview details, and view upcoming interviews.
+- **Analytics** — Chart.js status distribution, monthly activity, cumulative application trend, and a conversion summary. Date and status filters update the figures.
+- **Settings** — update the local profile, choose a light or dark theme and a default application status, export JSON or CSV, restore a validated JSON backup, or clear applications with confirmation.
+- **Persistence** — applications and settings are saved in browser LocalStorage. Sample applications appear when no application list has been saved.
+- **Accessibility** — labeled controls, keyboard-accessible dialogs, focus handling, and responsive layouts.
 
-## Technology stack
+Conversion rates describe the share of matching records currently in Interview or Offer status. The app does not record status history.
 
-- React 19 and JavaScript (ES modules)
-- Vite 8
-- CSS Modules
-- React Hooks and browser LocalStorage
-- Vitest, jsdom, and React Testing Library
+## Technology
 
-## Installation
-
-```bash
-npm install
-```
-
-## Development commands
-
-```bash
-npm run dev       # Start the Vite development server
-npm run build     # Create a production build in dist/
-npm run preview   # Preview the production build locally
-npm test          # Run the test suite once
-npm run test:watch # Run tests in watch mode
-```
+React, JavaScript, Vite, CSS Modules, Chart.js, react-chartjs-2, Vitest, React Testing Library, jsdom, and Prettier.
 
 ## Project structure
 
 ```text
 src/
-├── components/
-│   ├── dashboard/       # Application form, delete confirmation, table, stats, chart
-│   ├── layout/          # Sidebar and workspace layout
-│   └── ui/              # Shared SVG icon component
-├── data/                # Initial application records and status metadata
-├── hooks/               # Reusable React hooks, including useLocalStorage
-├── pages/               # Dashboard page and integration tests
-├── styles/              # Global styles
-└── test/                # Testing setup and shared render helpers
+├── components/       # Shared UI, navigation, charts, and dialogs
+├── data/             # Sample records and application validation
+├── hooks/            # LocalStorage synchronization
+├── pages/            # Dashboard, Applications, Calendar, Analytics, Settings
+├── styles/           # Global styles and theme variables
+├── test/             # Test setup and helpers
+├── utils/            # Dates, filtering, analytics, and backup helpers
+├── App.jsx           # Shared state and hash navigation
+└── main.jsx          # React entry point
 ```
 
-Component and page styles live in adjacent CSS Module files. No TypeScript or Tailwind is used.
+See [Project overview](PROJECT_OVERVIEW.md) for workflows and design decisions.
+
+## Local development
+
+Use Node.js 24.15 or later in the 24.x line, or Node.js 26 or later. Node.js 22.22.2 or later in the 22.x line also satisfies the installed test dependencies.
+
+```bash
+git clone https://github.com/Rishii221/smart-job-tracker.git
+cd smart-job-tracker
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. To preview a production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Tests and formatting
+
+```bash
+npm test
+npm run test:watch
+npm run format:check
+npm run format
+```
+
+The suite covers application workflows, filtering, navigation, date handling, analytics calculations, settings, backup validation, and LocalStorage behavior.
+
+## Screenshots
+
+| View      | Screenshot             |
+| --------- | ---------------------- |
+| Dashboard | Screenshot placeholder |
+| Calendar  | Screenshot placeholder |
+| Analytics | Screenshot placeholder |
+
+## Deployment
+
+Import the repository into Vercel, select the Vite preset, and use `npm run build` with output directory `dist`. Navigation uses URL hashes, so the current pages do not require server-side route rewrites. See [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite).
+
+## Limitations
+
+- Data belongs to the current browser and origin. There is no server, account, or cross-device synchronization.
+- JSON backups contain application records only. Profile and preferences remain local.
+- Conversion metrics use current statuses and cannot reconstruct past transitions.
+- Invalid saved application data is preserved until a confirmed import or clear action replaces it.
+
+## Future improvements
+
+Potential extensions include optional synchronization, status history, and additional automated browser coverage. These are not implemented.

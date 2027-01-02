@@ -1,9 +1,9 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Dashboard from "../pages/Dashboard.jsx";
+import App from "../App.jsx";
 
 export function renderDashboard() {
-  return { user: userEvent.setup(), ...render(<Dashboard />) };
+  return { user: userEvent.setup(), ...render(<App />) };
 }
 
 export async function openApplicationForm(user) {

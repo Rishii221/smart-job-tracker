@@ -10,13 +10,41 @@ import {
   renderDashboard,
 } from "../test/testUtils.jsx";
 
-beforeEach(() => localStorage.clear());
+vi.mock("react-chartjs-2", () => ({
+  Bar: () => null,
+  Doughnut: () => null,
+  Line: () => null,
+}));
+
+beforeEach(() => {
+  localStorage.clear();
+  window.history.replaceState(null, "", "/");
+});
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  window.history.replaceState(null, "", "/");
 });
 
 describe("job application dashboard", () => {
+  it("shows finite status percentages when the application list is empty", () => {
+    localStorage.setItem(APPLICATIONS_STORAGE_KEY, "[]");
+    renderDashboard();
+    expect(screen.getAllByText("0%")).toHaveLength(4);
+    expect(screen.queryByText(/NaN/)).not.toBeInTheDocument();
+  });
+
+  it("focuses dashboard search with the keyboard shortcut and links to analytics", async () => {
+    const { user } = renderDashboard();
+    await user.keyboard("{Control>}k{/Control}");
+    expect(document.activeElement).toHaveAttribute("type", "search");
+    await user.click(
+      screen.getByRole("link", { name: "View application analytics" }),
+    );
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Analytics" }),
+    ).toBeInTheDocument();
+  });
   it("adds an application and updates dashboard counts and persisted data", async () => {
     const { user } = renderDashboard();
     const dialog = await openApplicationForm(user);

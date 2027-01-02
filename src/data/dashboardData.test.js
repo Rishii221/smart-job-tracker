@@ -46,4 +46,21 @@ describe("application data validation", () => {
     ];
     expect(isValidApplicationList(invalidDateList)).toBe(false);
   });
+
+  it("accepts optional interview dates and rejects invalid values", () => {
+    const application = initialApplications[0];
+    expect(isValidApplicationList([application])).toBe(true);
+    expect(
+      isValidApplicationList([{ ...application, interviewDate: "" }]),
+    ).toBe(true);
+    expect(
+      isValidApplicationList([{ ...application, interviewDate: "2028-02-29" }]),
+    ).toBe(true);
+    expect(
+      isValidApplicationList([{ ...application, interviewDate: "2027-02-29" }]),
+    ).toBe(false);
+    expect(
+      isValidApplicationList([{ ...application, interviewDate: null }]),
+    ).toBe(false);
+  });
 });

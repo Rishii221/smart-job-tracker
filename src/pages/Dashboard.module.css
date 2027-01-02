@@ -1,7 +1,7 @@
 .layout {
   display: flex;
   min-height: 100vh;
-  background: #f8f9fb;
+  background: var(--surface-alt, #f8f9fb);
 }
 .main {
   flex: 1;
@@ -14,8 +14,8 @@
   gap: 24px;
   min-height: 103px;
   padding: 19px clamp(24px, 3.8vw, 54px);
-  border-bottom: 1px solid #e9ecf1;
-  background: #fff;
+  border-bottom: 1px solid var(--border, #e9ecf1);
+  background: var(--surface, #fff);
 }
 .titleBlock {
   min-width: 0;
@@ -25,16 +25,16 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 7px;
-  color: #a0a7b1;
+  color: var(--muted, #a0a7b1);
   font-size: 9px;
 }
 .breadcrumb strong {
-  color: #697484;
+  color: var(--muted, #697484);
   font-weight: 600;
 }
 .header h1 {
   margin: 0;
-  color: #222b39;
+  color: var(--text, #222b39);
   /* font-size: 21px; */
   font-size: 32px;
   font-weight: 650;
@@ -42,7 +42,7 @@
 }
 .subtitle {
   margin: 5px 0 0;
-  color: #8992a0;
+  color: var(--muted, #8992a0);
   font-size: 14px;
 }
 .headerActions {
@@ -82,10 +82,10 @@
   width: 220px;
   height: 36px;
   padding: 0 9px;
-  border: 1px solid #e8ebf0;
+  border: 1px solid var(--border, #e8ebf0);
   border-radius: 6px;
-  color: #99a1ad;
-  background: #fbfbfc;
+  color: var(--muted, #99a1ad);
+  background: var(--surface, #fbfbfc);
 }
 .search:focus-within {
   border-color: #aeb9f4;
@@ -97,20 +97,20 @@
   padding: 0;
   border: 0;
   outline: 0;
-  color: #485262;
+  color: var(--text, #485262);
   background: transparent;
   font: inherit;
   font-size: 12px;
 }
 .search input::placeholder {
-  color: #a1a8b3;
+  color: var(--muted, #a1a8b3);
 }
 .search kbd {
   padding: 2px 4px;
-  border: 1px solid #e8eaf0;
+  border: 1px solid var(--border, #e8eaf0);
   border-radius: 3px;
-  color: #a0a7b1;
-  background: #fff;
+  color: var(--muted, #a0a7b1);
+  background: var(--surface, #fff);
   font-family: inherit;
   font-size: 12px;
   white-space: nowrap;
@@ -123,25 +123,15 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #e9ecf1;
+  border: 1px solid var(--border, #e9ecf1);
   border-radius: 7px;
-  color: #737e8d;
-  background: #fff;
+  color: var(--muted, #737e8d);
+  background: var(--surface, #fff);
   cursor: pointer;
 }
 .notification:hover {
-  color: #4f63d5;
-  background: #f8f9ff;
-}
-.notificationDot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 6px;
-  height: 6px;
-  border: 1.5px solid #fff;
-  border-radius: 50%;
-  background: #ef806d;
+  color: var(--accent-text, #4f63d5);
+  background: var(--accent-soft, #f8f9ff);
 }
 .profile {
   display: flex;
@@ -149,19 +139,21 @@
   gap: 8px;
   padding: 0 0 0 2px;
   border: 0;
-  color: #818a97;
+  color: var(--muted, #818a97);
   background: transparent;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .avatar {
   display: grid;
   place-items: center;
   width: 32px;
+  flex: 0 0 32px;
   height: 32px;
   border-radius: 50%;
-  color: #5e69a9;
-  background: #e9ecfb;
+  color: var(--muted, #5e69a9);
+  background: var(--accent-soft, #e9ecfb);
   font-size: 10px;
   font-weight: 700;
 }
@@ -169,14 +161,18 @@
   display: grid;
   gap: 3px;
   min-width: 65px;
+  max-width: 140px;
 }
 .profileText strong {
-  color: #404a58;
+  color: var(--text, #404a58);
   font-size: 12px;
   font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .profileText small {
-  color: #9ba3af;
+  color: var(--muted, #9ba3af);
   font-size: 10px;
 }
 .content {
@@ -201,13 +197,13 @@
   margin: 0;
 }
 .sectionTitle h2 {
-  color: #303947;
+  color: var(--text, #303947);
   font-size: 22px;
   font-weight: 650;
 }
 .sectionTitle p {
   margin-top: 4px;
-  color: #98a0ac;
+  color: var(--muted, #98a0ac);
   font-size: 14px;
 }
 .period {
@@ -215,10 +211,10 @@
   align-items: center;
   gap: 5px;
   padding: 10px 9px;
-  border: 1px solid #e8ebf0;
+  border: 1px solid var(--border, #e8ebf0);
   border-radius: 6px;
-  color: #778190;
-  background: #fff;
+  color: var(--muted, #778190);
+  background: var(--surface, #fff);
   font-size: 12px;
 }
 .statsGrid {
@@ -241,7 +237,11 @@
   padding: 19px 20px;
   border: 1px solid #e6eafa;
   border-radius: 9px;
-  background: linear-gradient(135deg, #f4f6ff, #fafaff 80%);
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft, #f4f6ff),
+    var(--accent-soft, #fafaff) 80%
+  );
 }
 .tipIcon {
   display: grid;
@@ -249,12 +249,12 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  color: #5d70df;
-  background: #e8ecff;
+  color: var(--accent-text, #5d70df);
+  background: var(--accent-soft, #e8ecff);
 }
 .tipEyebrow {
   margin: 14px 0 7px;
-  color: #7886ca;
+  color: var(--accent-text, #7886ca);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -262,7 +262,7 @@
 .tipCard h2 {
   max-width: 245px;
   margin: 0;
-  color: #344064;
+  color: var(--text, #344064);
   font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
@@ -270,7 +270,7 @@
 .tipText {
   max-width: 245px;
   margin: 7px 0 12px;
-  color: #7e88a1;
+  color: var(--muted, #7e88a1);
   font-size: 12px;
   line-height: 1.55;
 }
@@ -279,13 +279,13 @@
   align-items: center;
   gap: 6px;
   margin-top: auto;
-  color: #5669d4;
+  color: var(--accent-text, #5669d4);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
 }
 .tipCard a:hover {
-  color: #3549bc;
+  color: var(--accent-text, #3549bc);
 }
 .tipDecoration {
   position: absolute;
@@ -355,9 +355,14 @@ a:focus-visible {
     min-height: 210px;
   }
 }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 480px) {
   .header {
-    flex-direction: row;
+    flex-direction: column;
     align-items: flex-start;
     gap: 12px;
     padding: 16px;
@@ -375,9 +380,14 @@ a:focus-visible {
   }
   .headerActions {
     gap: 7px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
   .search {
-    display: none;
+    display: flex;
+    flex: 1 1 130px;
+    width: auto;
+    min-width: 0;
   }
   .notification {
     flex-basis: 31px;
@@ -419,8 +429,8 @@ a:focus-visible {
   padding: 11px 13px;
   border: 1px solid #f0d9a8;
   border-radius: 7px;
-  color: #795a20;
-  background: #fff9eb;
+  color: var(--orange-text, #795a20);
+  background: var(--orange-soft, #fff9eb);
   font-size: 11px;
   line-height: 1.5;
 }

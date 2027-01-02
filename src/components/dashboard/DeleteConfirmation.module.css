@@ -11,9 +11,9 @@
 .dialog {
   width: min(100%, 390px);
   padding: 24px;
-  border: 1px solid #e8ebf1;
+  border: 1px solid var(--border, #e8ebf1);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface, #fff);
   box-shadow: 0 24px 70px rgb(17 24 39 / 22%);
 }
 .icon {
@@ -22,24 +22,24 @@
   width: 35px;
   height: 35px;
   border-radius: 10px;
-  color: #ca5d51;
-  background: #fff0ed;
+  color: var(--red-text, #ca5d51);
+  background: var(--red-soft, #fff0ed);
   font-size: 17px;
   font-weight: 700;
 }
 .dialog h2 {
   margin: 15px 0 7px;
-  color: #2b3442;
+  color: var(--text, #2b3442);
   font-size: 16px;
 }
 .dialog p {
   margin: 0;
-  color: #778190;
+  color: var(--muted, #778190);
   font-size: 11px;
   line-height: 1.6;
 }
 .dialog p strong {
-  color: #4a5563;
+  color: var(--text, #4a5563);
   font-weight: 600;
 }
 .actions {
@@ -58,9 +58,9 @@
   cursor: pointer;
 }
 .cancel {
-  border: 1px solid #e3e7ed;
-  color: #687383;
-  background: #fff;
+  border: 1px solid var(--border, #e3e7ed);
+  color: var(--muted, #687383);
+  background: var(--surface, #fff);
 }
 .delete {
   border: 1px solid #d85f53;

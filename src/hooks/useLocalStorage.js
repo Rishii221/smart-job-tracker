@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 function resolveValue(value) {
   return typeof value === "function" ? value() : value;
@@ -20,7 +20,7 @@ function serialize(value) {
 export default function useLocalStorage(
   key,
   initialValue,
-  { validate = () => true, invalidValue } = {},
+  { validate = () => true, invalidValue, persistInitial = true } = {},
 ) {
   const lastPersistedValue = useRef(undefined);
   const writesBlocked = useRef(false);
@@ -39,7 +39,10 @@ export default function useLocalStorage(
 
     try {
       const storedValue = window.localStorage.getItem(key);
-      if (storedValue === null) return fallback;
+      if (storedValue === null) {
+        if (!persistInitial) lastPersistedValue.current = serialize(fallback);
+        return fallback;
+      }
 
       try {
         const parsedValue = JSON.parse(storedValue);
@@ -85,5 +88,26 @@ export default function useLocalStorage(
     }
   }, [key, value]);
 
-  return [value, setValue, storageStatus];
+  // Explicit recovery is reserved for user-confirmed replacement of saved data.
+  const replaceStoredValue = useCallback(
+    (nextValue) => {
+      const serializedValue = serialize(nextValue);
+      if (serializedValue === undefined) return false;
+      try {
+        window.localStorage.setItem(key, serializedValue);
+        lastPersistedValue.current = serializedValue;
+        writesBlocked.current = false;
+        storageStatusRef.current = "ready";
+        setStorageStatus("ready");
+        setValue(nextValue);
+        return true;
+      } catch {
+        setStorageStatus("unavailable");
+        return false;
+      }
+    },
+    [key],
+  );
+
+  return [value, setValue, storageStatus, replaceStoredValue];
 }
