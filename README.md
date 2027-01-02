@@ -1,94 +1,128 @@
-# SmartJob Application Tracker
+# Smart Job Tracker
 
-A responsive, browser-based workspace for tracking job applications, interviews, and outcomes.
+A full-stack job application tracker built with React, Express, Prisma, and PostgreSQL.
 
 [Live site](https://smart-job-tracker-silk.vercel.app/) · [GitHub repository](https://github.com/Rishii221/smart-job-tracker)
 
 ## Overview
 
-Job seekers often manage application details across spreadsheets, notes, and email. SmartJob brings records, dates, and progress summaries into one local workspace.
+Smart Job Tracker organizes applications, interview dates, analytics, calendar activity, profile preferences, and workspace data. The React frontend communicates with an Express API, with application and settings persistence in PostgreSQL.
 
-## Features
+## Key Features
 
-- **Dashboard** — application counts, status distribution, searchable application list, and quick access to analytics and calendar.
-- **My Applications** — add, edit, and delete records; search by company or title, filter by status and date, and sort by company, date, or status.
-- **Calendar** — navigate months, filter events, inspect application and interview details, and view upcoming interviews.
-- **Analytics** — Chart.js status distribution, monthly activity, cumulative application trend, and a conversion summary. Date and status filters update the figures.
-- **Settings** — update the local profile, choose a light or dark theme and a default application status, export JSON or CSV, restore a validated JSON backup, or clear applications with confirmation.
-- **Persistence** — applications and settings are saved in browser LocalStorage. Sample applications appear when no application list has been saved.
-- **Accessibility** — labeled controls, keyboard-accessible dialogs, focus handling, and responsive layouts.
+- Dashboard totals and status distribution.
+- Application CRUD with search, status/date filters, and sorting.
+- Calendar application and interview events.
+- Analytics charts and conversion summaries.
+- Profile, theme, and default-status settings.
+- JSON/CSV export and validated JSON import workflows.
+- Legacy LocalStorage migration reconciliation.
+- Import and atomic replacement APIs.
 
-Conversion rates describe the share of matching records currently in Interview or Offer status. The app does not record status history.
+## Technology Stack
 
-## Technology
+| Area           | Technology                                |
+| -------------- | ----------------------------------------- |
+| Frontend       | React 19, JavaScript, Vite 8, CSS Modules |
+| Charts         | Chart.js, react-chartjs-2                 |
+| Backend        | Node.js, Express 5                        |
+| Database       | PostgreSQL, Prisma 7                      |
+| Frontend tests | Vitest, React Testing Library, jsdom      |
+| Backend tests  | Node.js `node:test`                       |
 
-React, JavaScript, Vite, CSS Modules, Chart.js, react-chartjs-2, Vitest, React Testing Library, jsdom, and Prettier.
+## Architecture
 
-## Project structure
-
-```text
-src/
-├── components/       # Shared UI, navigation, charts, and dialogs
-├── data/             # Sample records and application validation
-├── hooks/            # LocalStorage synchronization
-├── pages/            # Dashboard, Applications, Calendar, Analytics, Settings
-├── styles/           # Global styles and theme variables
-├── test/             # Test setup and helpers
-├── utils/            # Dates, filtering, analytics, and backup helpers
-├── App.jsx           # Shared state and hash navigation
-└── main.jsx          # React entry point
+```mermaid
+flowchart LR
+    Browser[React Frontend] --> API[Express API]
+    API --> Services[Backend Services]
+    Services --> Prisma[Prisma Client]
+    Prisma --> PostgreSQL[(PostgreSQL)]
 ```
 
-See [Project overview](PROJECT_OVERVIEW.md) for workflows and design decisions.
+The React application is in `frontend/`; the Express/Prisma backend is in `backend/`. Detailed documentation is maintained in [`docs/`](docs/README.md).
 
-## Local development
+## Project Structure
 
-Use Node.js 24.15 or later in the 24.x line, or Node.js 26 or later. Node.js 22.22.2 or later in the 22.x line also satisfies the installed test dependencies.
+```text
+smart-job-tracker/
+├── frontend/
+│   ├── src/
+│   ├── index.html
+│   └── package.json
+├── backend/
+│   ├── src/
+│   ├── prisma/
+│   ├── tests/
+│   └── package.json
+├── docs/
+├── README.md
+└── PROJECT_OVERVIEW.md
+```
+
+## Local Setup
+
+### Frontend
 
 ```bash
-git clone https://github.com/Rishii221/smart-job-tracker.git
-cd smart-job-tracker
+cd frontend
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. To preview a production build
+### Backend
 
 ```bash
-npm run build
-npm run preview
+cd backend
+npm ci
+npm run dev
 ```
 
-## Tests and formatting
+Configure environment variables before starting the backend or frontend. Never commit `.env` credentials.
+
+See [Local Setup](docs/deployment/LOCAL_SETUP.md) and [Environment Variables](docs/deployment/ENVIRONMENT_VARIABLES.md).
+
+### Database
+
+Create a development PostgreSQL database and configure `DATABASE_URL` in `backend/.env`. Create a separate `smart_job_tracker_test` database for integration testing and configure `TEST_DATABASE_URL`.
 
 ```bash
+cd backend
+npx prisma migrate deploy --config prisma.config.js
+```
+
+Full database instructions are in [Database Setup](docs/database/DATABASE_SETUP.md).
+
+## Testing
+
+```bash
+cd frontend
 npm test
-npm run test:watch
+npm run build
 npm run format:check
-npm run format
+
+cd ../backend
+npm test
+npm run test:integration
+npx prisma validate --config prisma.config.js
 ```
 
-The suite covers application workflows, filtering, navigation, date handling, analytics calculations, settings, backup validation, and LocalStorage behavior.
+Integration tests are guarded to target `smart_job_tracker_test` only. See [Testing Strategy](docs/testing/TESTING_STRATEGY.md).
+
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Project overview](PROJECT_OVERVIEW.md)
+- [Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+- [API reference](docs/api/API_REFERENCE.md)
+- [Database schema](docs/database/DATABASE_SCHEMA.md)
+- [Final verification](docs/development/PHASE_4G_FINAL_VERIFICATION.md)
+- [Git workflow](docs/git/GIT_WORKFLOW.md)
 
 ## Screenshots
 
-| View      | Screenshot             |
-| --------- | ---------------------- |
-| Dashboard | Screenshot placeholder |
-| Calendar  | Screenshot placeholder |
-| Analytics | Screenshot placeholder |
+No actual screenshots are included in the repository audit. This section is intentionally left without invented placeholders.
 
-## Deployment
+## Known Verification Boundaries
 
-Import the repository into Vercel, select the Vite preset, and use `npm run build` with output directory `dist`. Navigation uses URL hashes, so the current pages do not require server-side route rewrites. See [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite).
-
-## Limitations
-
-- Data belongs to the current browser and origin. There is no server, account, or cross-device synchronization.
-- JSON backups contain application records only. Profile and preferences remain local.
-- Conversion metrics use current statuses and cannot reconstruct past transitions.
-- Invalid saved application data is preserved until a confirmed import or clear action replaces it.
-
-## Future improvements
-
-Potential extensions include optional synchronization, status history, and additional automated browser coverage. These are not implemented.
+Automated frontend tests mock API calls. PostgreSQL integration tests run only in the dedicated test database. A prior live verification confirmed frontend/backend connectivity, browser page loading, settings display, API envelopes, and temporary CRUD cleanup. Live destructive workflows and backend-unavailable UI behavior were not executed against development data.

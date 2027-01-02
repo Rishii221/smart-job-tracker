@@ -1,0 +1,69 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ApplicationStatus {
+  APPLIED   @map("Applied")
+  INTERVIEW @map("Interview")
+  OFFER     @map("Offer")
+  REJECTED  @map("Rejected")
+}
+
+enum JobType {
+  FULL_TIME  @map("Full-time")
+  PART_TIME  @map("Part-time")
+  CONTRACT   @map("Contract")
+  INTERNSHIP @map("Internship")
+}
+
+enum Theme {
+  LIGHT @map("light")
+  DARK  @map("dark")
+}
+
+model Workspace {
+  id           String             @id @default(uuid()) @db.Uuid
+  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime           @updatedAt @db.Timestamptz(3)
+  applications Application[]
+  settings     WorkspaceSettings?
+}
+
+model Application {
+  id            String            @db.Text
+  workspaceId   String            @db.Uuid
+  workspace     Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  company       String
+  title         String
+  location      String?
+  type          JobType
+  salary        String?
+  applied       DateTime          @db.Date
+  interviewDate DateTime?         @db.Date
+  status        ApplicationStatus
+  description   String?
+  url           String?
+  notes         String?
+  tone          String?
+  createdAt     DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, applied])
+  @@index([workspaceId, status])
+  @@index([workspaceId, interviewDate])
+}
+
+model WorkspaceSettings {
+  workspaceId   String            @id @db.Uuid
+  workspace     Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  displayName   String            @default("Jordan Lee")
+  email         String?
+  theme         Theme             @default(LIGHT)
+  defaultStatus ApplicationStatus @default(APPLIED)
+}

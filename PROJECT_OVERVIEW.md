@@ -1,37 +1,45 @@
-# Project overview
+# Project Overview
 
-## Problem and users
+## Problem and Audience
 
-SmartJob helps individual job seekers organize application details, dates, and outcomes in one browser workspace. It is designed for a single user working locally.
+Smart Job Tracker helps job seekers organize application records, dates, interview events, outcomes, and workspace preferences.
 
-## Main workflows
+## Implemented Workflows
 
-1. Review dashboard counts and status distribution. A new browser workspace starts with sample records.
-2. Add or edit an application with its company, title, date, status, and optional details. Confirm before deleting a record.
-3. Use My Applications to search, filter by status or date, and sort the list.
-4. Browse monthly Calendar events, inspect details, and review upcoming interviews.
-5. Explore Analytics for status counts, monthly submissions, cumulative trends, and current-status conversion shares. Apply date and status filters as needed.
-6. Open Settings to change the local profile, theme, or default application status. Export records as JSON or CSV, import a validated JSON backup with confirmation, or confirm clearing records.
+1. Review workspace totals and status distribution on the dashboard.
+2. Create, read, update, and delete applications.
+3. Search company or title; filter status and date bounds; sort and order records.
+4. Browse application and interview events in the calendar.
+5. Explore status, monthly activity, cumulative trend, and conversion analytics.
+6. Persist profile, theme, and default-status settings.
+7. Export JSON/CSV, import a validated collection, and replace or clear application data through confirmation workflows.
+8. Reconcile legacy browser LocalStorage data with backend workspace data.
 
-## Technical architecture
+## Technical Architecture
 
-The React app shell owns application and settings state and provides hash-based navigation. All views derive their data from the same application list. The LocalStorage hook reads and writes versioned values. CSS Modules scope component styles, with global theme variables for light and dark appearance. Chart.js renders the Analytics charts.
+The React frontend owns page navigation and workspace UI state. API calls are centralized in the frontend API client and modules. `useWorkspaceData` coordinates backend-backed application/settings state and mutations. `useLegacyMigration` reconciles historical browser data.
 
-## Implementation decisions
+The Express backend validates HTTP requests, executes workspace-scoped services, and uses Prisma for PostgreSQL access. Prisma models workspaces, applications, settings, enums, relationships, indexes, and cascading deletion.
 
-- Keep filtering and analytics calculations in reusable JavaScript utilities.
-- Validate application dates and unique IDs when loading or importing records.
-- Preserve invalid stored application data during ordinary edits. A confirmed import or clear can replace it.
-- Use labeled dialogs and restore focus when they close.
-- Export application records in a versioned JSON format and a quoted CSV format. JSON import replaces the current list after validation and confirmation.
+## Data and Persistence
 
-## Current limitations
+Applications and settings are stored in PostgreSQL through the backend. Legacy browser data is treated as migration input rather than the primary workspace source. Migration reconciliation is repeated and verified before a completion receipt is stored.
 
-- Persistence is limited to the current browser and origin.
-- Profile and preferences are excluded from application backups.
-- Analytics uses current status shares and does not track historical stage transitions.
-- No accounts, server, or synchronization are implemented.
+## Verification Status
 
-## Future roadmap
+- Frontend unit/component tests use mocked API modules.
+- Backend unit tests cover routes, services, validation, and failure behavior.
+- PostgreSQL integration tests run only against the dedicated test database.
+- A prior live verification established frontend/backend connectivity, browser page loading, settings display, API envelopes, and temporary CRUD cleanup.
+- Live import/replacement/Clear All behavior was not executed against development data.
 
-Possible future work includes optional synchronization, status history, and broader automated browser tests.
+## Current Limitations
+
+- Authentication and authorization are not implemented.
+- The runtime initialization model supports one active workspace.
+- Analytics use current status values and do not record status history.
+- Deployment has not been performed as part of the implementation verification.
+
+## Documentation
+
+See the [documentation index](docs/README.md) for architecture, API, database, testing, deployment, Git workflow, and phase histories.

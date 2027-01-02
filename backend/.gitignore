@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+!src/controllers/.gitkeep
+!src/services/.gitkeep
+!src/utils/.gitkeep
