@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { isValidApplicationDate } from "../../data/dashboardData.js";
+import { localDateKey } from "../../utils/calendarDates.js";
 import styles from "./ApplicationModal.module.css";
 
 const emptyApplication = {
@@ -7,7 +9,8 @@ const emptyApplication = {
   location: "",
   type: "Full-time",
   salary: "",
-  applied: new Date().toISOString().slice(0, 10),
+  applied: "",
+  interviewDate: "",
   status: "Applied",
   description: "",
   url: "",
@@ -40,6 +43,7 @@ const fields = [
   },
   { name: "salary", label: "Salary range", placeholder: "e.g. $120k–$150k" },
   { name: "applied", label: "Application date", kind: "date", required: true },
+  { name: "interviewDate", label: "Interview date", kind: "date" },
   {
     name: "status",
     label: "Application status",
@@ -69,13 +73,24 @@ const fields = [
 ];
 
 function fieldValue(application, name) {
+  if (!application && name === "applied") return localDateKey(new Date());
   return application?.[name] ?? emptyApplication[name] ?? "";
 }
 
-export default function ApplicationModal({ application, onClose, onSave }) {
+export default function ApplicationModal({
+  application,
+  defaultStatus = "Applied",
+  onClose,
+  onSave,
+}) {
   const [values, setValues] = useState(() =>
     Object.fromEntries(
-      fields.map(({ name }) => [name, fieldValue(application, name)]),
+      fields.map(({ name }) => [
+        name,
+        !application && name === "status"
+          ? defaultStatus
+          : fieldValue(application, name),
+      ]),
     ),
   );
   const [error, setError] = useState("");
@@ -139,6 +154,14 @@ export default function ApplicationModal({ application, onClose, onSave }) {
       setError(
         `${labelList} ${missingFields.length === 1 ? "is" : "are"} required.`,
       );
+      return;
+    }
+    const invalidDates = ["applied", "interviewDate"].filter(
+      (name) => values[name] && !isValidApplicationDate(values[name]),
+    );
+    if (invalidDates.length) {
+      setInvalidFields(invalidDates);
+      setError("Enter a valid application or interview date.");
       return;
     }
     if (values.url.trim()) {

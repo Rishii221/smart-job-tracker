@@ -130,6 +130,10 @@ export function isValidApplicationList(value) {
       !jobTypes.has(application.type) ||
       typeof application.salary !== "string" ||
       !isValidApplicationDate(application.applied) ||
+      (application.interviewDate !== undefined &&
+        application.interviewDate !== "" &&
+        (typeof application.interviewDate !== "string" ||
+          !isValidApplicationDate(application.interviewDate))) ||
       !applicationStatuses.has(application.status) ||
       typeof application.description !== "string" ||
       typeof application.url !== "string" ||

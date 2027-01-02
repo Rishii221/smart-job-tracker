@@ -1,9 +1,9 @@
 .card {
   min-width: 0;
   padding: 17px 18px 16px;
-  border: 1px solid #e9ecf1;
+  border: 1px solid var(--border, #e9ecf1);
   border-radius: 9px;
-  background: #fff;
+  background: var(--surface, #fff);
   box-shadow: 0 2px 5px rgb(26 39 68 / 2%);
 }
 .topline {
@@ -13,7 +13,7 @@
   gap: 8px;
 }
 .label {
-  color: #7b8491;
+  color: var(--muted, #7b8491);
   font-size: 14px;
   font-weight: 500;
 }
@@ -25,24 +25,24 @@
   border-radius: 8px;
 }
 .blue {
-  color: #5669e8;
-  background: #eff1ff;
+  color: var(--accent-text, #5669e8);
+  background: var(--accent-soft, #eff1ff);
 }
 .violet {
-  color: #9273df;
-  background: #f4f0ff;
+  color: var(--violet-text, #9273df);
+  background: var(--violet-soft, #f4f0ff);
 }
 .green {
-  color: #2da77b;
-  background: #eaf8f2;
+  color: var(--green-text, #2da77b);
+  background: var(--green-soft, #eaf8f2);
 }
 .orange {
-  color: #e58161;
-  background: #fff2ed;
+  color: var(--red-text, #e58161);
+  background: var(--red-soft, #fff2ed);
 }
 .value {
   margin-top: 10px;
-  color: #222b39;
+  color: var(--text, #222b39);
   font-size: 30px;
   font-weight: 650;
   letter-spacing: -1px;
@@ -50,6 +50,6 @@
 }
 .change {
   margin-top: 6px;
-  color: #929aa6;
+  color: var(--muted, #929aa6);
   font-size: 11px;
 }
